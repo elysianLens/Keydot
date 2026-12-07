@@ -1,0 +1,888 @@
+/* =========================================
+
+   KEYDOT PRACTICE + NAVIGATION REDESIGN
+
+========================================= */
+
+
+
+/* Clickable keydot / K. logo */
+
+
+
+/* =========================================
+
+   KEYDOT LOGO
+
+========================================= */
+
+
+
+.brand {
+
+  position: relative;
+
+  display: inline-grid;
+
+  place-items: center;
+
+  min-width: 58px;
+
+  min-height: 44px;
+
+  padding: 4px 9px;
+
+  border: 1px solid transparent;
+
+  border-radius: 11px;
+
+  background: transparent;
+
+  color: var(--text);
+
+  cursor: pointer;
+
+  transition: *background* .25s ease,
+
+              border-color .25s ease,
+
+              transform .25s ease,
+
+              box-shadow .25s ease;
+
+}
+
+
+
+.brand-full,
+
+.brand-mark {
+
+  grid-area: 1 / 1;
+
+  display: block;
+
+  white-space: nowrap;
+
+  transition: opacity .2s ease, transform .25s ease;
+
+}
+
+
+
+.brand-full {
+
+  opacity: 1;
+
+  transform: scale(1);
+
+  font-weight: 800;
+
+}
+
+
+
+.brand-full span,
+
+.brand-mark span {
+
+  color: var(--accent);
+
+}
+
+
+
+.brand-mark {
+
+  opacity: 0;
+
+  transform: scale(.75);
+
+  font-size: 27px;
+
+  font-weight: 850;
+
+  letter-spacing: -2px;
+
+}
+
+
+
+.brand.is-compact .brand-full {
+
+  opacity: 0;
+
+  transform: scale(.75);
+
+  pointer-events: none;
+
+}
+
+
+
+.brand.is-compact .brand-mark {
+
+  opacity: 1;
+
+  transform: scale(1);
+
+}
+
+
+
+.brand:hover {
+
+  transform: translateY(-2px);
+
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--accent) 15%, transparent);
+
+}
+
+
+
+.brand:active {
+
+  transform: scale(.95);
+
+}
+
+
+
+.brand:focus-visible {
+
+  outline: 2px solid var(--accent);
+
+  outline-offset: 3px;
+
+}
+
+
+
+
+
+/* Practice page layout */
+
+
+
+.practice-screen {
+
+  width: min(1480px, calc(100% - 96px));
+
+  padding-top: 112px;
+
+  padding-bottom: 54px;
+
+}
+
+
+
+.practice-heading {
+
+  margin-bottom: clamp(25px, 4vh, 42px);
+
+}
+
+
+
+.practice-workspace {
+
+  gap: clamp(22px, 3vh, 34px);
+
+}
+
+
+
+
+
+/* Duration and restart controls at the top */
+
+
+
+.practice-controls {
+
+  order: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 0 0 17px;
+
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+
+}
+
+
+
+.duration-options {
+
+  padding: 0;
+
+  gap: 7px;
+
+  border: 0;
+
+  background: transparent;
+
+}
+
+
+
+.duration-option {
+
+  min-width: 45px;
+
+  padding: 8px 11px;
+
+}
+
+
+
+.duration-option.active,
+
+.duration-option:hover {
+
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+
+  color: var(--accent);
+
+}
+
+
+
+.restart-button {
+
+  border-color: transparent;
+
+}
+
+
+
+
+
+/* Open stats row */
+
+
+
+.dashboard {
+
+  order: 1;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: clamp(28px, 7vw, 100px);
+
+  padding: 0 0 20px;
+
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+
+}
+
+
+
+.dashboard-stat {
+
+  min-height: 0;
+
+  padding: 0;
+
+  gap: 8px;
+
+  border: 0;
+
+  border-radius: 0;
+
+  background: transparent;
+
+}
+
+
+
+.dashboard-label,
+
+.control-label {
+
+  font-size: 9px;
+
+  letter-spacing: 1.7px;
+
+}
+
+
+
+.dashboard-stat strong {
+
+  font-size: clamp(25px, 3vw, 34px);
+
+  font-weight: 550;
+
+}
+
+
+
+
+
+/* Open typing area */
+
+
+
+.typing-panel {
+
+  order: 2;
+
+  min-height: 0;
+
+  padding: 0;
+
+  border: 0;
+
+  border-radius: 0;
+
+  background: transparent;
+
+  box-shadow: none;
+
+}
+
+
+
+.typing-panel-top {
+
+  padding-bottom: 13px;
+
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+
+}
+
+
+
+.typing-area {
+
+  height: clamp(300px, 43vh, 490px);
+
+  margin: 24px 0 18px;
+
+  padding: 0 2px;
+
+}
+
+
+
+.typing-text {
+
+  font-size: clamp(19px, 2.05vw, 27px);
+
+  line-height: 2.05;
+
+  letter-spacing: -.5px;
+
+}
+
+
+
+.typing-panel-bottom {
+
+  padding-top: 13px;
+
+  border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+
+}
+
+
+
+
+
+/* Results popup */
+
+
+
+.results-overlay {
+
+  position: fixed;
+
+  z-index: 100;
+
+  inset: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  padding: 24px;
+
+  background: rgba(7, 7, 15, 0.72);
+
+  backdrop-filter: blur(10px);
+
+  -webkit-backdrop-filter: blur(10px);
+
+}
+
+
+
+.results-modal {
+
+  position: relative;
+
+  width: min(520px, 100%);
+
+  padding: clamp(28px, 5vw, 46px);
+
+  border: 1px solid color-mix(in srgb, var(--border) 85%, white 5%);
+
+  border-radius: 20px;
+
+  background: var(--surface);
+
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.48);
+
+  animation: results-appear .22s ease-out both;
+
+}
+
+
+
+.results-close {
+
+  position: absolute;
+
+  top: 18px;
+
+  right: 20px;
+
+  width: 34px;
+
+  height: 34px;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: var(--muted);
+
+  font-size: 25px;
+
+  cursor: pointer;
+
+}
+
+
+
+.results-close:hover {
+
+  color: var(--text);
+
+  background: var(--surface-hover);
+
+}
+
+
+
+.results-modal h2 {
+
+  margin: 0;
+
+  font-size: clamp(30px, 5vw, 38px);
+
+  letter-spacing: -1.8px;
+
+}
+
+
+
+.results-modal h2 span {
+
+  color: var(--accent);
+
+}
+
+
+
+.results-subtitle {
+
+  margin: 8px 0 28px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+
+}
+
+
+
+.results-primary {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+
+  padding: 8px 0 25px;
+
+}
+
+
+
+.results-primary strong {
+
+  color: var(--accent);
+
+  font-size: clamp(68px, 12vw, 88px);
+
+  font-weight: 600;
+
+  line-height: .98;
+
+  letter-spacing: -5px;
+
+  font-variant-numeric: tabular-nums;
+
+}
+
+
+
+.results-primary span,
+
+.results-stats div span {
+
+  color: var(--muted);
+
+  font: 9px var(--mono);
+
+  letter-spacing: 1.5px;
+
+}
+
+
+
+.results-stats {
+
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+
+  padding: 20px 0 26px;
+
+  border-top: 1px solid var(--border);
+
+  border-bottom: 1px solid var(--border);
+
+}
+
+.results-stats div {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+
+}
+
+.results-stats strong {
+
+  font-size: 23px;
+
+  font-weight: 500;
+
+}
+
+
+
+.results-actions {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  flex-wrap: wrap;
+
+  padding-top: 25px;
+
+}
+
+
+
+.result-restart {
+
+  padding: 12px 18px;
+
+  border: 0;
+
+  border-radius: 8px;
+
+  background: var(--accent);
+
+  color: var(--background);
+
+  font-weight: 700;
+
+}
+
+
+
+.result-restart:hover {
+
+  border-color: transparent;
+
+  background: color-mix(in srgb, var(--accent) 85%, white 15%);
+
+  color: var(--background);
+
+}
+
+
+
+.results-share {
+
+  padding: 11px 15px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: var(--text);
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition: border-color .2s, color .2s, *background* .2s;
+
+}
+
+
+
+.results-share:hover {
+
+  border-color: var(--accent);
+
+  color: var(--accent);
+
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+
+}
+
+
+
+.results-close-text {
+
+  padding: 10px 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: var(--muted);
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+}
+
+
+
+.results-close-text:hover {
+
+  color: var(--text);
+
+}
+
+
+
+@keyframes results-appear {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(8px) scale(.985);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+
+  }
+
+}
+
+
+
+
+
+/* Mobile layout */
+
+
+
+@media (max-width: 700px) {
+
+  .practice-screen {
+
+    width: calc(100% - 36px);
+
+    padding-top: 96px;
+
+  }
+
+
+
+  .practice-controls {
+
+    align-items: center;
+
+    flex-direction: row;
+
+    gap: 10px;
+
+  }
+
+
+
+  .duration-control {
+
+    width: auto;
+
+    justify-content: flex-start;
+
+    gap: 7px;
+
+  }
+
+
+
+  .duration-option {
+
+    min-width: 36px;
+
+    padding: 8px 6px;
+
+  }
+
+
+
+  .dashboard {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+
+  }
+
+
+
+  .dashboard-stat {
+
+    min-width: 0;
+
+  }
+
+
+
+  .dashboard-label {
+
+    font-size: 7px;
+
+    letter-spacing: .8px;
+
+  }
+
+
+
+  .dashboard-stat strong {
+
+    font-size: clamp(18px, 5vw, 23px);
+
+  }
+
+
+
+  .typing-area {
+
+    height: 340px;
+
+    margin-top: 22px;
+
+  }
+
+
+
+  .typing-text {
+
+    font-size: clamp(17px, 4vw, 21px);
+
+  }
+
+
+
+  .results-modal {
+
+    padding: 30px 24px;
+
+  }
+
+
+
+  .results-stats {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  }
+
+}
+
+
+
+@media (max-width: 420px) {
+
+  .practice-controls {
+
+    align-items: flex-start;
+
+    flex-direction: column;
+
+  }
+
+
+
+  .dashboard {
+
+    gap: 8px;
+
+  }
+
+
+
+  .results-actions {
+
+    gap: 10px;
+
+  }
+
+}
+
+
+

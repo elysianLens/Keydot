@@ -1,0 +1,666 @@
+/* =========================================
+   ROOM SETUP SCREEN
+========================================= */
+
+.room-setup-screen {
+
+  width: min(760px, calc(100% - 48px));
+
+  min-height: 100vh;
+
+  margin: 0 auto;
+
+  padding: 125px 0 70px;
+
+  animation: screen-enter 0.45s ease both;
+
+}
+
+
+
+.room-setup-screen .practice-heading {
+
+  margin-bottom: 45px;
+
+}
+
+
+
+.room-setup-panel {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 36px;
+
+  padding: clamp(24px, 5vw, 40px);
+
+  border: 1px solid var(--border);
+
+  border-radius: 17px;
+
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+
+}
+
+
+
+.room-setup-field {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+}
+
+
+
+.room-setup-field > label {
+
+  color: var(--muted);
+
+  font: 10px var(--mono);
+
+  letter-spacing: 1.6px;
+
+}
+
+
+
+.name-input-row {
+
+  display: flex;
+
+  gap: 10px;
+
+}
+
+
+
+.name-input-row input {
+
+  flex: 1;
+
+  min-width: 0;
+
+  padding: 14px 15px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 9px;
+
+  outline: none;
+
+  background: var(--background);
+
+  color: var(--text);
+
+  font: 14px var(--mono);
+
+  transition: border-color 0.2s;
+
+}
+
+
+
+.name-input-row input:focus {
+
+  border-color: var(--accent);
+
+}
+
+
+
+.name-input-row button {
+
+  width: 48px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 9px;
+
+  background: var(--surface-hover);
+
+  color: var(--accent);
+
+  font-size: 23px;
+
+  cursor: pointer;
+
+  transition: border-color 0.2s, transform 0.2s;
+
+}
+
+
+
+.name-input-row button:hover {
+  border-color: var(--accent);
+  transform: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+
+
+.room-field-hint {
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+}
+
+
+
+.room-duration-options {
+
+  display: flex;
+
+  gap: 9px;
+
+}
+
+
+
+.room-duration-options button {
+
+  min-width: 58px;
+
+  padding: 10px 14px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: var(--muted);
+
+  font: 11px var(--mono);
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+
+}
+
+
+
+.room-duration-options button:hover,
+
+.room-duration-options button.active {
+
+  border-color: var(--accent);
+
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+
+  color: var(--accent);
+
+}
+
+
+
+.create-room-button {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 15px 18px;
+
+  border: 0;
+
+  border-radius: 9px;
+
+  background: var(--accent);
+
+  color: var(--background);
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: transform 0.2s, filter 0.2s;
+
+}
+
+
+
+.create-room-button:hover {
+
+  transform: translateY(-2px);
+
+  filter: brightness(1.08);
+
+}
+
+
+
+.create-room-button span {
+
+  font-size: 18px;
+
+}
+
+
+
+@media (max-width: 500px) {
+
+  .room-setup-screen {
+
+    width: calc(100% - 36px);
+
+    padding-top: 100px;
+
+  }
+
+
+
+  .room-setup-panel {
+
+    padding: 23px 18px;
+
+  }
+
+
+
+  .room-duration-options {
+
+    gap: 6px;
+
+  }
+
+
+
+  .room-duration-options button {
+
+    min-width: 0;
+
+    flex: 1;
+
+    padding: 10px 6px;
+
+  }
+
+}
+
+/* =========================================
+   MULTIPLAYER SELECTION SCREEN
+========================================= */
+
+.multiplayer-screen {
+  width: min(900px, calc(100% - 48px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 125px 0 70px;
+  animation: screen-enter 0.45s ease both;
+}
+
+.multiplayer-screen .practice-heading {
+  margin-bottom: 35px;
+}
+
+.multiplayer-screen .mode-grid {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.multiplayer-screen .mode-card {
+  min-height: 260px;
+}
+
+.multiplayer-screen .mode-description {
+  max-width: 90%;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Match the room-code field to the display-name input. */
+.room-setup-field > input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--background);
+  color: var(--text);
+  font: 14px var(--mono);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.room-setup-field > input::placeholder,
+.name-input-row input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.room-setup-field > input:focus,
+.name-input-row input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+#room-code-input {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 700px) {
+  .multiplayer-screen {
+    width: calc(100% - 32px);
+    padding-top: 100px;
+  }
+
+  .multiplayer-screen .mode-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .multiplayer-screen .mode-card {
+    min-height: 205px;
+  }
+}
+
+
+/* =========================================
+   KEYDOT — MULTIPLAYER LOBBY REDESIGN
+========================================= */
+
+#room-lobby-screen {
+  width: min(820px, calc(100% - 48px));
+  padding-top: 125px;
+  padding-bottom: 70px;
+}
+
+#room-lobby-screen .practice-heading {
+  margin-bottom: 34px;
+}
+
+#room-lobby-screen .room-setup-panel {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 24px 70px var(--shadow);
+}
+
+/* Room code section */
+
+.lobby-code-section {
+  position: relative;
+  padding: 30px 34px 27px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.lobby-code-section > label,
+.lobby-players-heading > label {
+  display: block;
+  color: var(--muted);
+  font: 10px var(--mono);
+  letter-spacing: 1.8px;
+}
+
+.lobby-code-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 17px;
+}
+
+#lobby-room-code {
+  color: var(--text);
+  font: 600 clamp(32px, 6vw, 48px)/1 var(--mono);
+  letter-spacing: 0.17em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+#copy-room-code {
+  flex-shrink: 0;
+  padding: 10px 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#copy-room-code:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.lobby-code-section .room-field-hint {
+  margin-top: 13px;
+  font-size: 11px;
+}
+
+/* Players section */
+
+.lobby-players-section {
+  padding: 27px 34px 25px;
+}
+
+.lobby-players-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+#lobby-player-count {
+  color: var(--muted);
+  font: 10px var(--mono);
+  letter-spacing: 0.5px;
+}
+
+#lobby-player-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#lobby-player-list > .room-field-hint {
+  padding: 20px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.lobby-player {
+  min-height: 62px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--background) 48%, transparent);
+  animation: lobby-player-enter 0.25s ease both;
+}
+
+.lobby-player span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.lobby-player span:first-child::before {
+  content: '';
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-secondary);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-secondary) 55%, transparent);
+}
+
+.lobby-player span:last-child {
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 9px var(--mono);
+  letter-spacing: 0.6px;
+}
+
+/* Lobby status */
+
+.lobby-status {
+  margin: 0 34px;
+  padding: 14px 15px;
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 25%, var(--border));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent-secondary) 7%, transparent);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.lobby-status::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--accent-secondary);
+  box-shadow: 0 0 10px var(--accent-secondary);
+  vertical-align: 1px;
+}
+
+/* Ready action */
+
+#lobby-ready-button {
+  width: calc(100% - 68px);
+  margin: 22px 34px 30px;
+  padding: 15px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--background);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+#lobby-ready-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 9px 28px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+#lobby-ready-button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+#lobby-ready-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+#lobby-ready-button span {
+  font-size: 17px;
+}
+
+/* Focus and keyboard accessibility */
+
+#copy-room-code:focus-visible,
+#lobby-ready-button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* Entrance animation */
+
+@keyframes lobby-player-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  #room-lobby-screen {
+    width: calc(100% - 32px);
+    padding-top: 100px;
+  }
+
+  #room-lobby-screen .practice-heading {
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+
+  .lobby-code-section {
+    padding: 25px 21px 23px;
+  }
+
+  .lobby-players-section {
+    padding: 23px 21px;
+  }
+
+  .lobby-status {
+    margin: 0 21px;
+  }
+
+  #lobby-ready-button {
+    width: calc(100% - 42px);
+    margin: 19px 21px 23px;
+  }
+
+  #lobby-room-code {
+    font-size: clamp(25px, 7vw, 38px);
+    letter-spacing: 0.12em;
+  }
+
+  .lobby-player {
+    padding: 11px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lobby-player {
+    animation: none;
+  }
+}
+
