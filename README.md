@@ -104,6 +104,12 @@ firebase.json
 
 ---
 
+## Acknowledgements
+
+Keydot was inspired by [Monkeytype](https://monkeytype.com/), which served as a reference for the typing practice experience. Keydot is an independently developed project and does not use Monkeytype's source code.
+
+---
+
 **Built with curiosity, code, and a lot of keystrokes.**
 
 [Visit Keydot](https://keydot.web.app)
