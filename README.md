@@ -1,61 +1,109 @@
 # Keydot
 
-Keydot is a browser typing game with solo practice and private multiplayer races. It uses Vite for the app and Firebase Authentication plus Realtime Database for rooms and live race state.
+**Practice solo. Race your friends.**
 
-## Run it locally
+🌐 **Live Website:** [https://keydot.web.app](https://keydot.web.app)
 
-Requirements: Node.js and npm.
+Keydot is a browser-based typing game with timed solo practice and private multiplayer races. It tracks typing speed and accuracy, supports multiple themes, and uses Firebase for real-time room synchronisation.
+
+## Features
+
+- Timed practice sessions: 15, 30, 60, or 120 seconds
+- Live WPM, accuracy, and character counts
+- Shareable results images
+- Eight color themes, adjustable text size, and keyboard shortcuts
+- Multiplayer rooms with six-character invite codes, ready checks, countdowns, live progress, results, and rematches
+- Presence tracking, reconnect handling, and race termination when only one active racer remains
+
+## Run Locally
+
+You'll need Node.js and npm.
+
+After cloning the repository, run these commands from the project folder:
 
 ```sh
 npm install
 npm run dev
 ```
 
-Create a production bundle with `npm run build`, or serve that bundle locally with `npm run preview`.
+Vite prints the local address when the development server starts.
 
-## Firebase setup
+To create and preview a production build:
 
-The app is configured for the Firebase project in `src/firebase.js`. Anonymous Authentication and Realtime Database need to be enabled in that project. The database rules live in `database.rules.json` and are connected from `firebase.json`.
+```sh
+npm run build
+npm run preview
+```
 
-Deploy the rules with:
+## Firebase Setup
+
+Multiplayer uses Firebase Anonymous Authentication and Realtime Database.
+
+Enable both in your Firebase project, then deploy the database rules included in this repository:
 
 ```sh
 firebase deploy --only database
 ```
 
-Deploy the hosting build with:
+The Firebase web app configuration is in `src/firebase.js`, and the Firebase CLI project alias is in `.firebaserc`.
+
+This checkout currently points to the `keydot` Firebase project. If you're setting up your own copy, replace the web app configuration with your project's config, then run `firebase use --add` and select your Firebase project before deploying.
+
+To deploy the website to Firebase Hosting:
 
 ```sh
 npm run build
 firebase deploy --only hosting
 ```
 
-This project is intended to stay on Firebase's Spark plan. It does not use Cloud Functions or another paid server. Keep the Firebase project on Spark to prevent usage from turning into a bill; free-plan usage can stop working when its limits are reached.
+The browser Firebase config is public client configuration. **Never put service-account credentials or other private server keys in frontend code.**
 
-## Modes and features
+Database access is controlled by `database.rules.json`.
 
-- Practice tests at 15, 30, 60, or 120 seconds.
-- WPM, accuracy, character counts, and a shareable results image.
-- Eight themes, adjustable text size, restart controls, and keyboard shortcuts.
-- Multiplayer rooms with six-character invite codes, display names, ready checks, a shared countdown, live race updates, results, and rematches.
-- Reconnection and room-presence tracking through Firebase.
+## Cost and Firebase Plan
 
-## Project layout
+Keydot is designed to use Firebase Authentication, Realtime Database, and Hosting on the no-cost Spark plan. It does not use Cloud Functions or a custom paid server.
 
-- `src/main.js` wires together screens, typing sessions, and room flows.
-- `src/ui/appTemplate.js` contains the static app markup.
-- `src/styles/` contains the stylesheet sections. `src/style.css` imports them in their original cascade order.
-- `src/typing/` contains typing statistics and passage generation.
-- `src/multiplayer/` contains room operations and display-name generation.
-- `database.rules.json` contains the Realtime Database access rules.
+Keep the project on Spark and don't link a Cloud Billing account if you want to avoid billable usage. On Spark, exceeding a product's no-cost quota can make that product unavailable until its quota resets.
 
-## Multiplayer score limits on Spark
+For current plan details, see:
 
-The rules limit score writes to the player's own room record, require typing progress to move forward, cap reported WPM, and restrict result submission to the room host. These checks reduce accidental or extreme values, but they do **not** prove that a reported score is genuine. The browser still calculates and submits scores, and a player can modify their own browser or send crafted database requests within the rules. Realtime Database rules cannot independently replay typing and calculate an authoritative score. A true server-verified race would require server code; this project deliberately avoids that so it can remain on Spark without billable services.
+- [Firebase pricing plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans)
+- [Realtime Database usage and billing](https://firebase.google.com/docs/database/usage/billing)
 
-## Current limitations
+## How Multiplayer Scores Work
 
-- No player accounts, saved personal records, or global leaderboard.
-- Passages use a small built-in word list and do not include punctuation or number modes.
-- Multiplayer scores are suitable for friendly races, not trusted competition.
-- There is no automated test suite yet.
+The database rules limit players to updating their own room record, constrain score values, and restrict result submission to the host.
+
+The browser calculates the scores, so players can modify their own client or send requests that follow the rules. Scores are intended for friendly races, not trusted competition.
+
+Server-verified scoring would require backend code, which this project avoids to keep its setup on Spark.
+
+## Project Structure
+
+```text
+src/
+  multiplayer/   Room operations and display-name generation
+  styles/        App styles, split into focused files
+  typing/        Typing statistics and passage generation
+  ui/            App markup
+  main.js        Screen flow and app wiring
+  firebase.js    Firebase client configuration
+
+public/           Static assets, including the favicon
+database.rules.json
+firebase.json
+```
+
+## Current Limitations
+
+- No player accounts, saved personal records, or global leaderboard
+- Passages use a small built-in word list and don't include punctuation or number modes
+- Multiplayer scores aren't independently verified by a server
+- No automated test suite is included yet
+
+---
+
+**Built with curiosity, code, and a lot of keystrokes.**
+
+[Visit Keydot](https://keydot.web.app)
